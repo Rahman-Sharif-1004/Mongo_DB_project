@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Campus Assistant — NEVIXA 2K26</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <h1>🎓 Smart Campus Assistant</h1>
+        <a href="https://nevixa-2k26.netlify.app/" target="_blank" class="website-btn">
+          🌐 Visit NEVIXA Website
+        </a>
+      </div>
+      <p>NEVIXA 2K26 — MAMCET CSE Symposium · 28 March 2026</p>
+    </header>
+
+    <div class="chat-box" id="chat-box">
+      <div class="msg bot animate-in">
+        Hi! I am your <strong>NEVIXA 2K26</strong> Assistant 👋<br>
+        Ask me about events, rules, coordinators, venues or registration!<br><br>
+        🌐 <a href="https://nevixa-2k26.netlify.app/" target="_blank" class="chat-link">Visit our official website</a>
+      </div>
+    </div>
+
+    <div class="suggestions">
+      <button onclick="askQ('What is NEVIXA?')">What is NEVIXA?</button>
+      <button onclick="askQ('Show all events')">All Events</button>
+      <button onclick="askQ('How to register?')">How to Register?</button>
+      <button onclick="askQ('Paper Presentation rules')">Paper Presentation</button>
+      <button onclick="askQ('Show all coordinators')">Coordinators</button>
+      <button onclick="askQ('When is the symposium?')">Date & Time</button>
+      <button onclick="askQ('Quiz rules')">Quiz</button>
+      <button onclick="askQ('Short Film rules')">Short Film</button>
+    </div>
+
+    <div class="input-row">
+      <input id="user-input" type="text"
+        placeholder="Ask about NEVIXA 2K26 events, rules, venues..."
+        onkeydown="if(event.key==='Enter') sendMessage()">
+      <button onclick="sendMessage()">
+        <span id="send-text">Send</span>
+        <span id="send-loader" style="display:none">...</span>
+      </button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
