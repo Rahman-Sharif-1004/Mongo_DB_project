@@ -2,51 +2,69 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart Campus Assistant — NEVIXA 2K26</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="header-top">
-        <h1>🎓 Smart Campus Assistant</h1>
-        <a href="https://nevixa-2k26.netlify.app/" target="_blank" class="website-btn">
-          🌐 Visit NEVIXA Website
-        </a>
+
+<canvas id="particles"></canvas>
+
+<div class="container">
+
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">N</div>
+        <div>
+          <h1>NEVAI by NEVIXA</h1>
+         <p class="subtitle">Your AI · Powered by NEVIXA 2K26</p>
+        </div>
       </div>
-      <p>NEVIXA 2K26 — MAMCET CSE Symposium · 28 March 2026</p>
-    </header>
-
-    <div class="chat-box" id="chat-box">
-      <div class="msg bot animate-in">
-        Hi! I am your <strong>NEVIXA 2K26</strong> Assistant 👋<br>
-        Ask me about events, rules, coordinators, venues or registration!<br><br>
-        🌐 <a href="https://nevixa-2k26.netlify.app/" target="_blank" class="chat-link">Visit our official website</a>
-      </div>
+      <a href="https://nevixa-2k26.netlify.app/" target="_blank" class="website-btn">
+        🌐 Official Website
+      </a>
     </div>
-
-    <div class="suggestions">
-      <button onclick="askQ('What is NEVIXA?')">What is NEVIXA?</button>
-      <button onclick="askQ('Show all events')">All Events</button>
-      <button onclick="askQ('How to register?')">How to Register?</button>
-      <button onclick="askQ('Paper Presentation rules')">Paper Presentation</button>
-      <button onclick="askQ('Show all coordinators')">Coordinators</button>
-      <button onclick="askQ('When is the symposium?')">Date & Time</button>
-      <button onclick="askQ('Quiz rules')">Quiz</button>
-      <button onclick="askQ('Short Film rules')">Short Film</button>
+    <div class="event-bar">
+      <span>📅 28 March 2026</span>
+      <span>📍 Newton Hall, MAMCET</span>
+      <span>💰 Rs.200 / Head</span>
     </div>
+  </header>
 
-    <div class="input-row">
-      <input id="user-input" type="text"
-        placeholder="Ask about NEVIXA 2K26 events, rules, venues..."
-        onkeydown="if(event.key==='Enter') sendMessage()">
-      <button onclick="sendMessage()">
-        <span id="send-text">Send</span>
-        <span id="send-loader" style="display:none">...</span>
-      </button>
-    </div>
+  <div class="chat-box" id="chat-box"></div>
+
+  <div class="suggestions" id="suggestions">
+    <button onclick="askQ('What is NEVIXA?')">🎓 NEVIXA</button>
+    <button onclick="askQ('Show all events')">📋 Events</button>
+    <button onclick="askQ('How to register?')">📝 Register</button>
+    <button onclick="askQ('Show all coordinators')">👥 Coordinators</button>
+    <button onclick="askQ('When is the symposium?')">⏰ Schedule</button>
+    <button onclick="askQ('Where are the venues?')">📍 Venues</button>
+    <button class="event-btn" onclick="askQ('Paper Presentation rules')">📄 Paper</button>
+    <button class="event-btn" onclick="askQ('Code Debug rules')">🐛 Debug</button>
+    <button class="event-btn" onclick="askQ('UI-UX rules')">🎨 UI-UX</button>
+    <button class="event-btn" onclick="askQ('Critical Think rules')">💡 Critical</button>
+    <button class="event-btn" onclick="askQ('Code Connect rules')">🎭 Connect</button>
+    <button class="event-btn" onclick="askQ('Short Film rules')">🎬 Film</button>
+    <button class="event-btn" onclick="askQ('Quiz rules')">❓ Quiz</button>
   </div>
-  <script src="script.js"></script>
+
+  <div class="input-row">
+    <input id="user-input" type="text"
+      placeholder="Ask about events, rules, venues..."
+      autocomplete="off">
+    <button id="send-btn" onclick="sendMessage()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2.5">
+        <line x1="22" y1="2" x2="11" y2="13"/>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+
+</div>
+<script src="script.js"></script>
 </body>
 </html>

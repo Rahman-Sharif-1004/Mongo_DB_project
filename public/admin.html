@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEVAI Admin Panel — NEVIXA 2K26</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:#0a0000;color:#f5f0e8;min-height:100vh;padding:1.5rem}
+    .container{max-width:900px;margin:0 auto}
+
+    /* LOGIN */
+    .login-box{background:rgba(20,0,0,0.95);border:1px solid rgba(192,57,43,0.4);border-radius:16px;padding:2.5rem;max-width:380px;margin:10vh auto;text-align:center;animation:fadeUp .6s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .login-icon{font-family:'Cinzel',serif;font-size:48px;color:#ec240e;margin-bottom:1rem;text-shadow:0 0 30px rgba(236,36,14,.5)}
+    .login-title{font-family:'Cinzel',serif;font-size:20px;color:#ec240e;letter-spacing:3px;margin-bottom:6px}
+    .login-sub{font-size:12px;color:rgba(245,240,232,.4);letter-spacing:1px;margin-bottom:1.5rem}
+    .login-input{width:100%;padding:11px 16px;background:rgba(8,0,0,.9);border:1px solid rgba(192,57,43,.3);border-radius:10px;color:#f5f0e8;font-size:14px;outline:none;margin-bottom:12px;font-family:'Segoe UI',sans-serif;text-align:center;letter-spacing:3px}
+    .login-input:focus{border-color:#ec240e}
+    .login-btn{width:100%;padding:12px;background:#ec240e;color:#fff;border:none;border-radius:10px;font-size:15px;font-family:'Cinzel',serif;letter-spacing:2px;cursor:pointer;transition:all .2s}
+    .login-btn:hover{background:#c41e0a;transform:translateY(-1px);box-shadow:0 6px 20px rgba(236,36,14,.4)}
+    .login-err{color:#E24B4A;font-size:13px;margin-top:8px;display:none}
+
+    /* ADMIN */
+    .admin-wrap{display:none;animation:fadeUp .5s ease both}
+    .admin-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(192,57,43,.2)}
+    .admin-title{font-family:'Cinzel',serif;font-size:20px;color:#ec240e;letter-spacing:3px}
+    .admin-sub{font-size:12px;color:rgba(245,240,232,.4);margin-top:3px}
+    .logout-btn{padding:7px 16px;background:transparent;color:rgba(245,240,232,.5);border:1px solid rgba(192,57,43,.3);border-radius:20px;font-size:12px;cursor:pointer;transition:all .2s;font-family:'Segoe UI',sans-serif}
+    .logout-btn:hover{background:rgba(192,57,43,.15);color:#f5f0e8}
+
+    /* TABS */
+    .tabs{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+    .tab-btn{padding:8px 20px;background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.25);border-radius:20px;color:rgba(245,240,232,.6);font-size:13px;cursor:pointer;transition:all .2s;font-family:'Segoe UI',sans-serif}
+    .tab-btn.active{background:#ec240e;color:#fff;border-color:#ec240e}
+
+    /* PANELS */
+    .panel{display:none}
+    .panel.active{display:block;animation:fadeUp .4s ease both}
+
+    /* STATS */
+    .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:1.5rem}
+    .stat-card{background:rgba(20,0,0,.8);border:1px solid rgba(192,57,43,.2);border-radius:12px;padding:14px;text-align:center}
+    .stat-num{font-size:32px;font-weight:600;color:#ec240e}
+    .stat-label{font-size:11px;color:rgba(245,240,232,.4);margin-top:4px;letter-spacing:1px}
+
+    /* FORM */
+    .form-box{background:rgba(20,0,0,.8);border:1px solid rgba(192,57,43,.2);border-radius:14px;padding:1.5rem;margin-bottom:1.5rem}
+    .form-title{font-family:'Cinzel',serif;font-size:14px;color:#d4a01a;letter-spacing:2px;margin-bottom:1rem}
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:12px}
+    .form-group{display:flex;flex-direction:column;gap:5px}
+    .form-label{font-size:11px;color:rgba(245,240,232,.4);letter-spacing:1px;text-transform:uppercase}
+    .form-input,.form-select{padding:9px 13px;background:rgba(8,0,0,.9);border:1px solid rgba(192,57,43,.25);border-radius:8px;color:#f5f0e8;font-size:13px;outline:none;font-family:'Segoe UI',sans-serif;transition:border-color .2s}
+    .form-input:focus,.form-select:focus{border-color:#ec240e}
+    .form-select option{background:#1a0000}
+    .add-btn{padding:9px 24px;background:#ec240e;color:#fff;border:none;border-radius:8px;font-size:13px;cursor:pointer;transition:all .2s;font-family:'Segoe UI',sans-serif}
+    .add-btn:hover{background:#c41e0a;transform:translateY(-1px)}
+
+    /* TABLE */
+    .table-wrap{background:rgba(20,0,0,.8);border:1px solid rgba(192,57,43,.2);border-radius:14px;overflow:hidden}
+    .table-header{padding:14px 18px;border-bottom:1px solid rgba(192,57,43,.15);display:flex;align-items:center;justify-content:space-between}
+    .table-title{font-family:'Cinzel',serif;font-size:13px;color:#d4a01a;letter-spacing:2px}
+    table{width:100%;border-collapse:collapse}
+    th{padding:10px 14px;font-size:11px;color:rgba(245,240,232,.4);text-transform:uppercase;letter-spacing:1px;text-align:left;border-bottom:1px solid rgba(192,57,43,.1);background:rgba(192,57,43,.04)}
+    td{padding:11px 14px;font-size:13px;color:rgba(245,240,232,.8);border-bottom:1px solid rgba(192,57,43,.06)}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:rgba(192,57,43,.04)}
+    .del-btn{padding:4px 12px;background:rgba(226,75,74,.12);color:#E24B4A;border:1px solid rgba(226,75,74,.3);border-radius:6px;font-size:11px;cursor:pointer;transition:all .2s;font-family:'Segoe UI',sans-serif}
+    .del-btn:hover{background:#E24B4A;color:#fff}
+    .status-badge{font-size:11px;padding:2px 8px;border-radius:8px}
+    .open{background:rgba(99,153,34,.15);color:#639922}
+    .full{background:rgba(226,75,74,.15);color:#E24B4A}
+    .today{background:rgba(55,138,221,.15);color:#378ADD}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:10px;font-size:13px;color:#fff;z-index:1000;opacity:0;transform:translateY(10px);transition:all .3s;pointer-events:none}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .toast.success{background:#3B6D11}
+    .toast.error{background:#791F1F}
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar{width:4px}
+    ::-webkit-scrollbar-track{background:transparent}
+    ::-webkit-scrollbar-thumb{background:#ec240e;border-radius:2px}
+
+    @media(max-width:600px){
+      body{padding:.75rem}
+      .form-grid{grid-template-columns:1fr}
+      table{font-size:12px}
+      th,td{padding:8px 10px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-icon">N</div>
+    <div class="login-title">NEVAI ADMIN</div>
+    <div class="login-sub">NEVIXA 2K26 · MAMCET CSE</div>
+    <input class="login-input" type="password" id="pwd-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="login-btn" onclick="doLogin()">LOGIN</button>
+    <div class="login-err" id="login-err">Wrong password! Try again.</div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="container">
+<div class="admin-wrap" id="admin-wrap">
+
+  <div class="admin-header">
+    <div>
+      <div class="admin-title">NEVAI ADMIN PANEL</div>
+      <div class="admin-sub">NEVIXA 2K26 · MAMCET CSE Department</div>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">🚪 Logout</button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card"><div class="stat-num" id="stat-events">—</div><div class="stat-label">Total Events</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-open">—</div><div class="stat-label">Open</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-ann">—</div><div class="stat-label">Announcements</div></div>
+    <div class="stat-card"><div class="stat-num">7</div><div class="stat-label">API Endpoints</div></div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('events')">📅 Events</button>
+    <button class="tab-btn" onclick="switchTab('announcements')">📢 Announcements</button>
+  </div>
+
+  <!-- EVENTS PANEL -->
+  <div class="panel active" id="panel-events">
+
+    <div class="form-box">
+      <div class="form-title">➕ ADD NEW EVENT</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Event Name</label>
+          <input class="form-input" id="ev-name" placeholder="e.g. Robotics Workshop">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Coordinator</label>
+          <input class="form-input" id="ev-coord" placeholder="Name — Phone">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input class="form-input" id="ev-date" placeholder="28-03-2026">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Venue</label>
+          <input class="form-input" id="ev-venue" placeholder="CSE LAB 1 - MAMCET">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="ev-status">
+            <option value="open">Open</option>
+            <option value="today">Today</option>
+            <option value="full">Full</option>
+          </select>
+        </div>
+      </div>
+      <button class="add-btn" onclick="addEvent()">➕ Add Event</button>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">ALL EVENTS</div>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Coordinator</th>
+              <th>Venue</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="events-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENTS PANEL -->
+  <div class="panel" id="panel-announcements">
+
+    <div class="form-box">
+      <div class="form-title">➕ ADD ANNOUNCEMENT</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input class="form-input" id="ann-title" placeholder="e.g. Holiday Notice">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <input class="form-input" id="ann-msg" placeholder="Full announcement message">
+        </div>
+      </div>
+      <button class="add-btn" onclick="addAnnouncement()">➕ Add Announcement</button>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">ALL ANNOUNCEMENTS</div>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Message</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="ann-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TOKEN = 'nevixa-admin-token';
+let loggedIn = false;
+
+function doLogin(){
+  const pwd = document.getElementById('pwd-input').value;
+  fetch('/api/admin/login',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({password:pwd})
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    if(d.success){
+      loggedIn=true;
+      document.getElementById('login-screen').style.display='none';
+      document.getElementById('admin-wrap').style.display='block';
+      loadAll();
+    } else {
+      document.getElementById('login-err').style.display='block';
+    }
+  });
+}
+
+function doLogout(){
+  loggedIn=false;
+  document.getElementById('login-screen').style.display='block';
+  document.getElementById('admin-wrap').style.display='none';
+  document.getElementById('pwd-input').value='';
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('panel-'+tab).classList.add('active');
+}
+
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className=`toast ${type} show`;
+  setTimeout(()=>t.className='toast',2500);
+}
+
+async function loadAll(){
+  await loadEvents();
+  await loadAnnouncements();
+}
+
+async function loadEvents(){
+  const r = await fetch('/api/admin/events');
+  const events = await r.json();
+  document.getElementById('stat-events').textContent = events.length;
+  document.getElementById('stat-open').textContent = events.filter(e=>e.status==='open').length;
+  const tbody = document.getElementById('events-table');
+  tbody.innerHTML = events.map(e=>`
+    <tr>
+      <td><strong>${e.eventName}</strong></td>
+      <td>${e.coordinator}</td>
+      <td>${e.venue}</td>
+      <td><span class="status-badge ${e.status}">${e.status}</span></td>
+      <td><button class="del-btn" onclick="deleteEvent('${e._id}')">🗑️ Delete</button></td>
+    </tr>
+  `).join('');
+}
+
+async function loadAnnouncements(){
+  const r = await fetch('/api/admin/announcements');
+  const list = await r.json();
+  document.getElementById('stat-ann').textContent = list.length;
+  const tbody = document.getElementById('ann-table');
+  tbody.innerHTML = list.map(a=>`
+    <tr>
+      <td><strong>${a.title}</strong></td>
+      <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.message}</td>
+      <td><button class="del-btn" onclick="deleteAnn('${a._id}')">🗑️ Delete</button></td>
+    </tr>
+  `).join('');
+}
+
+async function addEvent(){
+  const name  = document.getElementById('ev-name').value.trim();
+  const coord = document.getElementById('ev-coord').value.trim();
+  const date  = document.getElementById('ev-date').value.trim();
+  const venue = document.getElementById('ev-venue').value.trim();
+  const status= document.getElementById('ev-status').value;
+  if(!name||!coord||!date||!venue) return showToast('Please fill all fields!','error');
+  await fetch('/api/admin/events',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({eventName:name,coordinator:coord,date,venue,status})
+  });
+  ['ev-name','ev-coord','ev-date','ev-venue'].forEach(id=>document.getElementById(id).value='');
+  showToast('✅ Event added successfully!');
+  loadEvents();
+}
+
+async function deleteEvent(id){
+  if(!confirm('Delete this event?')) return;
+  await fetch(`/api/admin/events/${id}`,{method:'DELETE'});
+  showToast('🗑️ Event deleted!');
+  loadEvents();
+}
+
+async function addAnnouncement(){
+  const title = document.getElementById('ann-title').value.trim();
+  const msg   = document.getElementById('ann-msg').value.trim();
+  if(!title||!msg) return showToast('Please fill all fields!','error');
+  await fetch('/api/admin/announcements',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({title,message:msg})
+  });
+  document.getElementById('ann-title').value='';
+  document.getElementById('ann-msg').value='';
+  showToast('✅ Announcement added!');
+  loadAnnouncements();
+}
+
+async function deleteAnn(id){
+  if(!confirm('Delete this announcement?')) return;
+  await fetch(`/api/admin/announcements/${id}`,{method:'DELETE'});
+  showToast('🗑️ Announcement deleted!');
+  loadAnnouncements();
+}
+
+document.getElementById('pwd-input').addEventListener('keydown',e=>{
+  if(e.key==='Enter') doLogin();
+});
+</script>
+</body>
+</html>
